@@ -1,0 +1,31 @@
+{
+    // 指定容器的名称
+    "name": "My GCC Dev Container",
+  
+    // 方式 A: 如果你创建了上面的 Dockerfile，就用 build 指令
+    "build": {
+      "dockerfile": "Dockerfile"
+    },
+  
+    // 方式 B: 如果不想用 Dockerfile，也可以直接指定一个基础镜像
+    // "image": "gcc:latest",
+  
+    // 自定义容器启动后要安装的 VSCode 扩展
+    "customizations": {
+      "vscode": {
+        "extensions": [
+          "ms-vscode.cpptools" // 微软官方的 C/C++ 扩展，提供语法提示、调试等功能
+        ]
+      }
+    },
+  
+    // 设置容器内的默认工作目录
+    "workspaceFolder": "/workspace",
+  
+    // 将本地的项目根目录挂载到容器内的 /workspace 目录
+    // ${localWorkspaceFolder} 是 VSCode 的变量，会自动替换为你打开的项目路径[citation:2][citation:7]
+    "workspaceMount": "source=${localWorkspaceFolder},target=/workspace,type=bind,consistency=cached",
+  
+    // (可选) 指定容器内的用户为 root，避免一些文件权限问题
+    "remoteUser": "root"
+  }
